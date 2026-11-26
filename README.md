@@ -117,6 +117,11 @@ hardcoded `/Users/bhanu/...` paths that need editing for any other machine befor
 script should follow (India-only, mobile-mandatory, SignalHire-before-Apollo-reveal, the per-vertical
 headcount bands, and any standing exceptions like the hospital-headcount-200+ floor).
 
+**Ozonetel (calling + WhatsApp):** `docs/ozonetel/README.md` is the handover entry point: admin panel guide, the API and
+the Ozonetel-to-HubSpot bridge (`tools/ozonetel_hubspot_bridge.py`), WhatsApp, training-call notes, status/TODO, and a
+playbook for driving it all with Claude. DIDs, the agent roster and transcripts are in the gitignored
+`data/ozonetel_handover/` and are handed over in person (this repo is public).
+
 ## Rules to read first
 
 `CONTEXT.md` has the standing rules: HubSpot is read-only except through `tools/`, mail goes to the owner unless another recipient is named, no automated mailers or schedulers, +91 mobile and LinkedIn are hard gates for any push, and no learner, parent or tutor personal data is stored.
