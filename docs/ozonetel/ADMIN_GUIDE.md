@@ -74,10 +74,12 @@ The `whatsapp` skill is different: 5 min queue timeout, fallback **Parking** (se
 - General Info fields **URL to push** and **Screen pop URL** are for the HubSpot integration (not yet set, see TODO).
 
 ## 7. Dispositions (Admin > Configuration > Dispositions)
-Two-step: create the list, then **tick them in every campaign** (General tab). We have 12 in the panel: the seven
-created on 20 Nov (Busy, Connected, Left live message, Left voicemail, Meeting booked, No answer, Wrong number) plus
-the outcome ones added on 24 Nov (including Interested, Not interested, Wrong fit, Callback requested). Open
-Admin > Configuration > Dispositions for the authoritative list. The bridge reads these (case-insensitive) from the
+Two-step: create the list (Admin > Configurations > Dispositions > New Reason), then **tick them in every campaign**
+(campaign > General Info > Edit > Dispositions picker > Save Changes). A new disposition does nothing for a rep until it
+is ticked in that rep's campaigns. Read live on 26 Nov 2026 there are **14**: Busy, Callback requested, Connected,
+General_enquiry, Interested, Left live message, Left voicemail, Meeting booked, No answer, Not interested, Wrong fit,
+Wrong number, plus **1st Interest Sent** and **1st Interest Follow Up** (added 26 Nov for the CAD/RAT team and ticked in
+the three CAD/RAT outbound campaigns only; see STATUS_AND_TODO). The bridge reads these (case-insensitive) from the
 call records; see API_AND_BRIDGE.md section 5. If you add or rename a disposition, update `DISPO_STAGE` /
 `NO_CONTACT_DISPO` in the bridge.
 

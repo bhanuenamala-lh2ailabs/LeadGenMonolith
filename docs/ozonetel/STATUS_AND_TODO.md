@@ -10,7 +10,7 @@ Last updated 2026-11-26.
 | 23 Nov | Agent/bulk-calling training (call 2). |
 | 24 Nov | 8 outbound progressive campaigns created (READY, off). WhatsApp skill and campaign checked. A test seat built for the owner (agent, skill, IVR, inbound + outbound). HubSpot OAuth connector enabled (MAIN portal) and the test agent mapped. First version of the bridge (Coding pipeline only); API auth blocker (401) raised with Ozonetel and later fixed (apiKey header). Ladder tested live on a test deal. |
 | 25 Nov | Coding callers added (a 4th seat built); bridge made **pipeline-aware** for MAIN/COMPANYOPS/RAT, 9 pipelines verified live; seats created for the CAD, Financial Services and Medical reps; campaigns renamed to the verticals; WhatsApp sticky-routing question researched; password path found; "Allow agent to change password" switched ON; all agents confirmed to have the same temporary default password; email to agents drafted. |
-| 26 Nov | Handover pack written (this folder) and pushed to GitHub. |
+| 26 Nov | Handover pack written (this folder) and pushed to GitHub. Two dispositions added for the CAD/RAT team: **1st Interest Sent** and **1st Interest Follow Up** (these are HubSpot CAD/RAT deal stages, not call outcomes). Ticked in the three CAD/RAT **outbound** campaigns (the CAD reps' and the RAT rep's); **not yet** ticked in their inbound campaigns or any other team's. The bridge does **not** map them to a stage move yet (see open item 12). |
 
 ## Live right now
 - All agents exist, all in SIP location, one skill each, one IVR flow each, one inbound campaign each (RUNNING).
@@ -46,6 +46,12 @@ Last updated 2026-11-26.
     campaign (see ADMIN_GUIDE sections 2, 4, 5, 6).
 11. **Transcripts to deal notes** (blocked on Ozonetel): interim option is downloading recordings (CallAudio), transcribing
     locally (Whisper) and writing a *suggested* note. Prefer suggest-only before any auto-apply.
+
+12. **"1st Interest Sent" / "1st Interest Follow Up" dispositions**: they exist in Ozonetel and are ticked in the CAD/RAT
+    outbound campaigns only. Still to do: tick them in the CAD/RAT **inbound** campaigns if reps will dispose inbound calls;
+    and, if wanted, add them to `DISPO_STAGE` in the bridge so a disposition moves the deal to the matching HubSpot stage
+    ("1st Interest Sent" / "1st Interest Follow Up" exist in the MAIN CAD, COMPANYOPS CAD and RAT pipelines). Today the
+    bridge ignores unknown dispositions (answered call, no stage move). Decide who moves the deal (rep by hand vs bridge).
 
 ## Decisions already taken (do not re-litigate without the owner)
 - One-to-one design, no round-robin. Blended mode for all reps. Customer ring time 45 s. Number of tries 1 (the bridge
